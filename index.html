@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trident Medical</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Reset & Base Styles --- */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary-color: #FF6200; /* Bright Orange */
+            --secondary-color: #003087; /* Dark Navy Blue */
+            --text-color: #333; /* Dark Gray for text */
+            --text-light: #6c757d; /* Lighter Gray */
+            --white: #FFFFFF; /* White */
+            --light-bg: #f8f9fa; /* Very light gray background */
+            --border-color: #dee2e6;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #e65800;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #002260;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Header & Navigation --- */
+        .main-header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--secondary-color);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 3px;
+            background: var(--secondary-color);
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .hamburger::before {
+            top: -8px;
+        }
+
+        .hamburger::after {
+            bottom: -8px;
+        }
+
+        /* --- Main Content Sections --- */
+        .hero {
+            background-image: linear-gradient(rgba(0, 48, 135, 0.6), rgba(0, 48, 135, 0.6)), url('hero-background.png');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            text-align: center;
+        }
+
+        .service-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-section {
+            background-color: var(--light-bg);
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .doctor-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .doctor-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-card .title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-card p {
+            color: var(--text-light);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 98, 0, 0.2);
+        }
+
+        .resources-grid, .legal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-info h3, .office-hours h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .main-footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 3rem 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul a {
+            text-decoration: none;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 15px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: right 0.4s ease-in-out;
+            }
+            .main-nav.active {
+                right: 0;
+            }
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 2.5rem;
+            }
+            .nav-links a {
+                font-size: 1.5rem;
+            }
+            .mobile-nav-toggle {
+                display: block;
+            }
+            body.nav-open {
+                overflow: hidden;
+            }
+            .mobile-nav-toggle.active .hamburger {
+                background: transparent;
+            }
+            .mobile-nav-toggle.active .hamburger::before {
+                transform: rotate(45deg);
+                top: 0;
+            }
+            .mobile-nav-toggle.active .hamburger::after {
+                transform: rotate(-45deg);
+                bottom: 0;
+            }
+        }
+
+        .f-active {
+            color: var(--primary-color) !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo-link">
+                <span class="logo-text">Trident Medical</span>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#appointments">Appointments</a></li>
+                    <li><a href="#resources">Patient Resources</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-nav-toggle" aria-label="Toggle navigation" id="mobileNavToggle">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Welcome to Trident Medical</h1>
+            <p>Your trusted partner in health, providing compassionate care for the whole family.</p>
+            <div class="hero-buttons">
+                <a href="#appointments" class="btn btn-primary">Book Appointment</a>
+                <a href="#services" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <p class="section-subtitle">Meet our dedicated team of healthcare professionals committed to your well-being.</p>
+            <div class="doctors-grid">
+                <div class="card doctor-card">
+                    <img src="dr-dale-powlett.jpg" alt="Dr. Dale Powlett">
+                    <h3>Dr. Dale Powlett</h3>
+                    <p class="title">MD, Family Medicine</p>
+                    <p>With over 15 years of experience in family medicine, Dr. Powlett specializes in preventive care and chronic disease management. He is dedicated to providing personalized treatment plans for patients of all ages.</p>
+                </div>
+                <div class="card doctor-card">
+                    <img src="dr-bri-thomas.jpg" alt="Dr. Bri Thomas">
+                    <h3>Dr. Bri Thomas</h3>
+                    <p class="title">MD, Internal Medicine</p>
+                    <p>Dr. Thomas brings expertise in internal medicine with a focus on women's health and geriatrics. She is passionate about patient education and empowering individuals to take control of their health journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Comprehensive care tailored to your needs.</p>
+            <div class="services-grid">
+                <div class="card service-card">
+                    <h3>General Checkups</h3>
+                    <p>Routine health assessments and preventive care.</p>
+                </div>
+                <div class="card service-card">
+                    <h3>Specialist Care</h3>
+                    <p>Expert consultations for specialized treatments.</p>
+                </div>
+                <div class="card service-card">
+                    <h3>Chronic Disease Management</h3>
+                    <p>Ongoing care for conditions like diabetes and hypertension.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="appointments">
+        <div class="container">
+            <h2 class="section-title">Book an Appointment</h2>
+            <div class="form-container">
+                <form class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="doctor">Preferred Doctor</label>
+                        <select id="doctor">
+                            <option value="">Select Doctor</option>
+                            <option value="dale">Dr. Dale Powlett</option>
+                            <option value="bri">Dr. Bri Thomas</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="message">Reason for Visit</label>
+                        <textarea id="message" rows="4" placeholder="Brief description of your concern..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn btn-primary">Submit Appointment Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="resources">
+        <div class="container">
+            <h2 class="section-title">Patient Resources</h2>
+            <p class="section-subtitle">Helpful information and forms for our patients.</p>
+            <div class="resources-grid">
+                <div class="card">
+                    <h3>New Patient Forms</h3>
+                    <p>Download and complete our new patient registration forms before your first visit.</p>
+                    <a href="#" class="btn btn-secondary">Download Forms</a>
+                </div>
+                <div class="card">
+                    <h3>Health Education</h3>
+                    <p>Access articles, videos, and resources on various health topics.</p>
+                    <a href="#" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="card">
+                    <h3>Online Portal</h3>
+                    <p>View test results, request prescription refills, and communicate securely with your doctor.</p>
+                    <a href="#" class="btn btn-secondary">Access Portal</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">We're here to help. Get in touch with us today.</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p><strong>Address:</strong> 1 Sargeant's Village Tenantry Rd, Bridgetown, Christ Church, Barbados</p>
+                    <p><strong>Phone:</strong> (246) 456-7890</p>
+                    <p><strong>Email:</strong> contact@tridentmedical.com</p>
+                    <p><strong>Fax:</strong> (246) 456-7891</p>
+                </div>
+                <div class="office-hours">
+                    <h3>Office Hours</h3>
+                    <table>
+                        <tr><td>Monday - Friday</td><td>8:00 AM - 5:00 PM</td></tr>
+                        <tr><td>Saturday</td><td>9:00 AM - 1:00 PM</td></tr>
+                        <tr><td>Sunday</td><td>Closed</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="map-container" style="margin-top: 3rem;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3817.714693134686!2d-59.57212538554858!3d13.07762699032692!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c43b8f7f7f7f7f7%3A0x9c43b8f7f7f7f7f7!2s1+Sargeant%27s+Village+Tenantry+Rd%2C+Bridgetown%2C+Christ+Church%2C+Barbados!5e0!3m2!1sen!2sus!4v1635781234567!5m2!1sen!2sus" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About Trident Medical</h4>
+                    <p>Trident Medical is committed to providing exceptional healthcare services with compassion and expertise to patients of all ages.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a class="f-active" href="#home">Home</a></li><li><a href="#about">About Us</a></li>
+                        <li><a class="f-active" href="#services">Services</a></li>
+                        <li><a class="f-active" href="#appointments">Book Appointment</a></li>
+                        <li><a href="#resources">Patient Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a class="f-active" href="#">Privacy Policy (HIPAA)</a></li>
+                        <li><a class="f-active" href="#">Terms of Use</a></li>
+                        <li><a class="f-active" href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+12464567890">(246) 456-7890</a></li>
+                        <li><a href="mailto:contact@tridentmedical.com">contact@tridentmedical.com</a></li>
+                        <li><a href="#contact">Directions</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Trident Medical. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const mobileNavToggle = document.getElementById('mobileNavToggle');
+        const nav = document.getElementById('mainNav');
+        const body = document.body;
+
+        mobileNavToggle.addEventListener('click', () => {
+            const isOpen = nav.classList.contains('active');
+            nav.classList.toggle('active');
+            mobileNavToggle.classList.toggle('active');
+            body.classList.toggle('nav-open');
+            mobileNavToggle.setAttribute('aria-expanded', !isOpen);
+        });
+
+        // Close mobile nav when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    mobileNavToggle.classList.remove('active');
+                    body.classList.remove('nav-open');
+                    mobileNavToggle.setAttribute('aria-expanded', false);
+                }
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your appointment request! We will contact you soon to confirm.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
